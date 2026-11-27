@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 350" width="520" height="350" role="img" aria-labelledby="title desc" xml:lang="ru">
+  <title id="title">Четыре уровня памяти</title>
+  <desc id="desc">Правила задают границы, профиль хранит устойчивые сведения, продолжение сохраняет краткий контекст, а Cognee предназначен для смыслового извлечения фактов и связей.</desc>
+  <rect width="520" height="350" fill="#eef2fa"/>
+  <g font-family="system-ui, sans-serif">
+    <rect x="32" y="22" width="456" height="62" rx="7" fill="#ffffff" stroke="#9aacc3" stroke-width="1.5"/>
+    <text x="48" y="51" font-size="22" font-weight="650" fill="#172332" text-anchor="start">L1 · Правила</text>
+    <text x="48" y="75" font-size="16" font-weight="450" fill="#52606d" text-anchor="start">Роль и ограничения</text>
+    <rect x="32" y="100" width="456" height="62" rx="7" fill="#ffffff" stroke="#9aacc3" stroke-width="1.5"/>
+    <text x="48" y="129" font-size="22" font-weight="650" fill="#172332" text-anchor="start">L2 · Профиль</text>
+    <text x="48" y="153" font-size="16" font-weight="450" fill="#52606d" text-anchor="start">Устойчивые сведения и предпочтения</text>
+    <rect x="32" y="178" width="456" height="62" rx="7" fill="#ffffff" stroke="#9aacc3" stroke-width="1.5"/>
+    <text x="48" y="207" font-size="22" font-weight="650" fill="#172332" text-anchor="start">L3 · Продолжение</text>
+    <text x="48" y="231" font-size="16" font-weight="450" fill="#52606d" text-anchor="start">Эпизоды и краткий контекст</text>
+    <rect x="32" y="256" width="456" height="62" rx="7" fill="#e3eaff" stroke="#2459d9" stroke-width="1.5"/>
+    <text x="48" y="285" font-size="22" font-weight="650" fill="#172332" text-anchor="start">L4 · Cognee</text>
+    <text x="48" y="309" font-size="16" font-weight="450" fill="#52606d" text-anchor="start">Смысловой поиск по фактам и связям</text>
+  </g>
+</svg>

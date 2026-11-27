@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 420" width="520" height="420" role="img" aria-labelledby="title desc" xml:lang="ru">
+  <title id="title">Компоненты Jarvis AI</title>
+  <desc id="desc">Запрос из пользовательского интерфейса получает агентный слой. Агент использует инструменты и память Cognee, инструменты работают с данными в Supabase.</desc>
+  <rect width="520" height="420" fill="#eef2fa"/>
+  <defs><marker id="arrow" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L9 5 L0 10 Z" fill="#2459d9"/></marker></defs>
+  <g font-family="system-ui, sans-serif">
+    <path d="M260 87 V112" fill="none" stroke="#2459d9" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M260 180 V195 H135 V219" fill="none" stroke="#2459d9" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M260 195 H386 V219" fill="none" stroke="#2459d9" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+    <path d="M135 287 V321" fill="none" stroke="#2459d9" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="88" y="20" width="344" height="67" rx="7" fill="#ffffff" stroke="#9aacc3" stroke-width="1.5"/>
+    <text x="104" y="49" font-size="22" font-weight="650" fill="#172332" text-anchor="start">Интерфейсы</text>
+    <text x="104" y="73" font-size="16" font-weight="450" fill="#52606d" text-anchor="start">Telegram · диалог и доставка</text>
+    <rect x="88" y="113" width="344" height="67" rx="7" fill="#ffffff" stroke="#2459d9" stroke-width="1.5"/>
+    <text x="104" y="142" font-size="22" font-weight="650" fill="#172332" text-anchor="start">Агентный слой</text>
+    <text x="104" y="166" font-size="16" font-weight="450" fill="#52606d" text-anchor="start">Контекст и выбор инструмента</text>
+    <rect x="20" y="220" width="230" height="67" rx="7" fill="#ffffff" stroke="#9aacc3" stroke-width="1.5"/>
+    <text x="36" y="249" font-size="22" font-weight="650" fill="#172332" text-anchor="start">Инструменты</text>
+    <text x="36" y="273" font-size="16" font-weight="450" fill="#52606d" text-anchor="start">Предметные операции</text>
+    <rect x="270" y="220" width="230" height="67" rx="7" fill="#ffffff" stroke="#9aacc3" stroke-width="1.5"/>
+    <text x="286" y="249" font-size="22" font-weight="650" fill="#172332" text-anchor="start">Cognee</text>
+    <text x="286" y="273" font-size="16" font-weight="450" fill="#52606d" text-anchor="start">Смысловой контекст</text>
+    <rect x="20" y="322" width="230" height="67" rx="7" fill="#ffffff" stroke="#9aacc3" stroke-width="1.5"/>
+    <text x="36" y="351" font-size="22" font-weight="650" fill="#172332" text-anchor="start">Supabase</text>
+    <text x="36" y="375" font-size="16" font-weight="450" fill="#52606d" text-anchor="start">Записи и файлы</text>
+    <line x1="270" y1="343" x2="302" y2="343" stroke="#2459d9" stroke-width="2"/>
+    <text x="312" y="348" font-size="16" fill="#52606d">Запрос и операции</text>
+    <line x1="270" y1="369" x2="302" y2="369" stroke="#2459d9" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="312" y="374" font-size="16" fill="#52606d">Поиск контекста</text>
+  </g>
+</svg>

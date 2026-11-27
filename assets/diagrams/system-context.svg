@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 350" width="520" height="350" role="img" aria-labelledby="title desc" xml:lang="ru">
+  <title id="title">Контекст системы</title>
+  <desc id="desc">Пользователь обращается через интерфейс. Jarvis AI связывает запрос с предметным действием, затем возвращает результат через интерфейс.</desc>
+  <rect width="520" height="350" fill="#eef2fa"/>
+  <defs><marker id="arrow" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L9 5 L0 10 Z" fill="#2459d9"/></marker></defs>
+  <g font-family="system-ui, sans-serif">
+    <rect x="32" y="42" width="210" height="80" rx="7" fill="#ffffff" stroke="#9aacc3" stroke-width="1.5"/>
+    <text x="48" y="71" font-size="22" font-weight="650" fill="#172332" text-anchor="start">Пользователь</text>
+    <text x="48" y="95" font-size="16" font-weight="450" fill="#52606d" text-anchor="start">Сообщение о задаче</text>
+    <path d="M247 82 H277" fill="none" stroke="#2459d9" stroke-width="2" marker-end="url(#arrow)"/>
+    <path id="response-to-user" d="M275 103 H246" fill="none" stroke="#2459d9" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+    <rect x="280" y="42" width="208" height="80" rx="7" fill="#ffffff" stroke="#9aacc3" stroke-width="1.5"/>
+    <text x="296" y="71" font-size="22" font-weight="650" fill="#172332" text-anchor="start">Интерфейс</text>
+    <text x="296" y="95" font-size="16" font-weight="450" fill="#52606d" text-anchor="start">Приём и ответ</text>
+    <path d="M384 125 V172" fill="none" stroke="#2459d9" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="280" y="176" width="208" height="80" rx="7" fill="#ffffff" stroke="#2459d9" stroke-width="1.5"/>
+    <text x="296" y="205" font-size="22" font-weight="650" fill="#172332" text-anchor="start">Jarvis AI</text>
+    <text x="296" y="229" font-size="16" font-weight="450" fill="#52606d" text-anchor="start">Контекст и действие</text>
+    <path id="response-to-result" d="M275 216 H246" fill="none" stroke="#2459d9" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+    <path id="response-to-interface" d="M136 172 V146 H323 V126" fill="none" stroke="#2459d9" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+    <rect x="32" y="176" width="210" height="80" rx="7" fill="#ffffff" stroke="#9aacc3" stroke-width="1.5"/>
+    <text x="48" y="205" font-size="22" font-weight="650" fill="#172332" text-anchor="start">Результат</text>
+    <text x="48" y="229" font-size="16" font-weight="450" fill="#52606d" text-anchor="start">Данные или эффект</text>
+    <line x1="32" y1="305" x2="66" y2="305" stroke="#2459d9" stroke-width="2"/>
+    <text x="78" y="310" font-size="17" font-weight="470" fill="#52606d">Путь запроса</text>
+    <line x1="280" y1="305" x2="314" y2="305" stroke="#2459d9" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="326" y="310" font-size="17" font-weight="470" fill="#52606d">Возврат результата</text>
+  </g>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 350" width="520" height="350" role="img" aria-labelledby="title desc" xml:lang="ru">
+  <title id="title">Границы пользователя</title>
+  <desc id="desc">Границы сессии, действий инструментов и области данных проверяются отдельно. Полнота изоляции в рабочей среде ещё требует подтверждения.</desc>
+  <rect width="520" height="350" fill="#eef2fa"/>
+  <g font-family="system-ui, sans-serif">
+    <rect x="32" y="27" width="456" height="68" rx="7" fill="#ffffff" stroke="#9aacc3" stroke-width="1.5"/>
+    <text x="48" y="56" font-size="22" font-weight="650" fill="#172332" text-anchor="start">Сессия</text>
+    <text x="48" y="80" font-size="16" font-weight="450" fill="#52606d" text-anchor="start">Какой контекст выбран после допуска</text>
+    <rect x="32" y="111" width="456" height="68" rx="7" fill="#ffffff" stroke="#9aacc3" stroke-width="1.5"/>
+    <text x="48" y="140" font-size="22" font-weight="650" fill="#172332" text-anchor="start">Инструменты</text>
+    <text x="48" y="164" font-size="16" font-weight="450" fill="#52606d" text-anchor="start">Какие операции разрешены</text>
+    <rect x="32" y="195" width="456" height="68" rx="7" fill="#ffffff" stroke="#2459d9" stroke-width="1.5"/>
+    <text x="48" y="224" font-size="22" font-weight="650" fill="#172332" text-anchor="start">Данные и память</text>
+    <text x="48" y="248" font-size="16" font-weight="450" fill="#52606d" text-anchor="start">Какие записи доступны для поиска</text>
+    <text x="32" y="300" font-size="16" fill="#52606d">Три области проверяются отдельно.</text>
+    <text x="32" y="323" font-size="16" fill="#52606d">Полнота изоляции пока не подтверждена.</text>
+  </g>
+</svg>

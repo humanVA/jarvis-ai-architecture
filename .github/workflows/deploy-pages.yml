@@ -1,0 +1,209 @@
+name: Publish the reviewed Jarvis AI showcase
+
+on: workflow_dispatch
+permissions: {}
+
+concurrency:
+  group: jarvis-showcase-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    outputs:
+      artifact-id: ${{ steps.upload.outputs.artifact_id }}
+      tar-sha: ${{ steps.digest.outputs.sha256 }}
+    steps:
+      - name: Check out the selected commit
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Stage the Pages file set
+        env:
+          SITE_DIR: ${{ runner.temp }}/jarvis-pages
+        run: |
+          python3 - <<'PY'
+          import os
+          import subprocess
+          from pathlib import Path
+
+          if os.environ["GITHUB_REPOSITORY"].lower() != "humanva/jarvis-ai-architecture" or os.environ["GITHUB_REF"] != "refs/heads/main":
+              raise SystemExit("repository-or-ref")
+
+          files = (
+              "404.html",
+              "README.md",
+              "assets/diagrams/agent-lifecycle.svg",
+              "assets/diagrams/components.svg",
+              "assets/diagrams/long-term-memory.svg",
+              "assets/diagrams/system-context.svg",
+              "assets/diagrams/user-isolation.svg",
+              "assets/favicon.svg",
+              "assets/scripts/published-link.js",
+              "assets/styles/showcase.css",
+              "docs/architecture.md",
+              "docs/engineering-cases.md",
+              "docs/engineering-decisions.md",
+              "docs/implementation-status.md",
+              "docs/technical-overview.md",
+              "docs/technical.html",
+              "index.html",
+          )
+          commit = os.environ["GITHUB_SHA"]
+          if subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip() != commit:
+              raise SystemExit("checkout-mismatch")
+
+          stage = Path(os.environ["SITE_DIR"])
+          stage.mkdir()
+          for name in files:
+              metadata = subprocess.check_output(["git", "ls-tree", commit, "--", name], text=True).split()
+              if metadata[:2] != ["100644", "blob"]:
+                  raise SystemExit(f"unexpected-git-mode:{name}")
+              data = subprocess.check_output(["git", "show", f"{commit}:{name}"])
+              target = stage / name
+              target.parent.mkdir(parents=True, exist_ok=True)
+              target.write_bytes(data)
+              target.chmod(0o644)
+          for directory, _, _ in os.walk(stage):
+              Path(directory).chmod(0o755)
+          PY
+
+      - name: Configure existing Pages site
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+
+      - name: Upload Pages artifact
+        id: upload
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        env:
+          TAR_OPTIONS: "--sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner --format=ustar"
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/jarvis-pages
+
+      - name: Record the raw upload digest
+        id: digest
+        run: |
+          digest=$(sha256sum "$RUNNER_TEMP/artifact.tar")
+          printf 'sha256=%s\n' "${digest%% *}" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    runs-on: ubuntu-24.04
+    needs: build
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out the selected commit
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Download the immutable Pages artifact for this run
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          artifact-ids: ${{ needs.build.outputs.artifact-id }}
+          path: ${{ runner.temp }}/jarvis-pages-download
+
+      - name: Verify the owner-approved commit and Pages bytes
+        env:
+          PAGES_DOWNLOAD: ${{ runner.temp }}/jarvis-pages-download
+          BUILD_TAR_SHA256: ${{ needs.build.outputs.tar-sha }}
+          RELEASE_COMMIT: ${{ vars.RELEASE_COMMIT }}
+          RELEASE_TREE: ${{ vars.RELEASE_TREE }}
+          RELEASE_PAGES_SHA256: ${{ vars.RELEASE_PAGES_SHA256 }}
+          RELEASE_TAR_SHA256: ${{ vars.RELEASE_TAR_SHA256 }}
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import os
+          import re
+          import stat
+          import subprocess
+          import tarfile
+          from pathlib import Path, PurePosixPath
+
+          if os.environ["GITHUB_REPOSITORY"].lower() != "humanva/jarvis-ai-architecture" or os.environ["GITHUB_REF"] != "refs/heads/main":
+              raise SystemExit("repository-or-ref")
+
+          sizes = {"RELEASE_COMMIT": 40, "RELEASE_TREE": 40, "RELEASE_PAGES_SHA256": 64, "RELEASE_TAR_SHA256": 64, "BUILD_TAR_SHA256": 64}
+          for key, length in sizes.items():
+              if not re.fullmatch(f"[0-9a-f]{{{length}}}", os.environ.get(key, "")):
+                  raise SystemExit(f"trusted-values-missing:{key}")
+
+          commit = os.environ["RELEASE_COMMIT"]
+          checked_out = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+          tree = subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"], text=True).strip()
+          if not commit == os.environ["GITHUB_SHA"] == checked_out:
+              raise SystemExit("commit-mismatch")
+          if tree != os.environ["RELEASE_TREE"]:
+              raise SystemExit("tree-mismatch")
+
+          directory = Path(os.environ["PAGES_DOWNLOAD"])
+          archive = directory / "artifact.tar"
+          if list(directory.iterdir()) != [archive] or not stat.S_ISREG(archive.lstat().st_mode):
+              raise SystemExit("unexpected-artifact-download")
+          if archive.stat().st_size > 1024 * 1024:
+              raise SystemExit("artifact-size")
+          raw_digest = hashlib.sha256(archive.read_bytes()).hexdigest()
+          if not raw_digest == os.environ["BUILD_TAR_SHA256"] == os.environ["RELEASE_TAR_SHA256"]:
+              raise SystemExit("tar-digest-mismatch")
+
+          files = {
+              "404.html",
+              "README.md",
+              "assets/diagrams/agent-lifecycle.svg",
+              "assets/diagrams/components.svg",
+              "assets/diagrams/long-term-memory.svg",
+              "assets/diagrams/system-context.svg",
+              "assets/diagrams/user-isolation.svg",
+              "assets/favicon.svg",
+              "assets/scripts/published-link.js",
+              "assets/styles/showcase.css",
+              "docs/architecture.md",
+              "docs/engineering-cases.md",
+              "docs/engineering-decisions.md",
+              "docs/implementation-status.md",
+              "docs/technical-overview.md",
+              "docs/technical.html",
+              "index.html",
+          }
+          directories = {str(parent) for file in files for parent in PurePosixPath(file).parents}
+          seen = set()
+          entries = {}
+          with tarfile.open(archive, mode="r:") as package:
+              for member in package:
+                  name = member.name.removeprefix("./")
+                  if name in seen:
+                      raise SystemExit(f"tar-duplicate:{name}")
+                  seen.add(name)
+                  if member.isdir() and name in directories:
+                      continue
+                  if not member.isfile() or name not in files:
+                      raise SystemExit(f"tar-file-set:{name}")
+                  with package.extractfile(member) as content:
+                      data = content.read()
+                  if data != subprocess.check_output(["git", "show", f"{commit}:{name}"]):
+                      raise SystemExit(f"git-blob-mismatch:{name}")
+                  entries[name] = f"{hashlib.sha256(data).hexdigest()} {len(data)} {name}\n"
+          if entries.keys() != files or not directories.issubset(seen):
+              raise SystemExit("incomplete-tar")
+          digest = hashlib.sha256("".join(entries[name] for name in sorted(entries)).encode("ascii")).hexdigest()
+          if digest != os.environ["RELEASE_PAGES_SHA256"]:
+              raise SystemExit("pages-manifest-mismatch")
+          print(f"Verified Pages content {digest} and tar {raw_digest}")
+          PY
+
+      - name: Deploy the verified artifact
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+        with:
+          artifact_name: github-pages

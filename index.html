@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Jarvis AI — Architecture Showcase</title>
+  <meta name="description" content="Архитектура Jarvis AI: долговременная память, пользовательские сессии, инструменты и доставка результата. Три инженерных кейса и карта зрелости.">
+  <meta property="og:title" content="Jarvis AI — Architecture Showcase">
+  <meta property="og:description" content="Как модульная AI-система продолжает контекст, выполняет действия и проверяет результат.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles/showcase.css">
+  <script src="assets/scripts/published-link.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">К основному содержанию</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="#hero" lang="en"><span class="brand-mark" aria-hidden="true"></span>Jarvis AI</a>
+      <nav aria-label="Разделы витрины">
+        <a href="#architecture">Архитектура</a>
+        <a href="#case-studies">Кейсы</a>
+        <a href="#maturity">Зрелость</a>
+        <a href="#documentation">Документация</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <div class="intro wrap">
+      <section id="hero" class="hero" aria-labelledby="title">
+        <p class="eyebrow">Архитектурное портфолио</p>
+        <h1 id="title">
+          <span>Модульная AI-архитектура.</span>
+          <span>Память и управляемое исполнение.</span>
+        </h1>
+        <p class="hero-copy">Jarvis AI разделяет память, применение инструментов и доставку результата. Cognee предназначен для смыслового поиска, а Supabase хранит прикладные записи и файлы.</p>
+        <div class="actions">
+          <a class="button primary" href="#architecture" data-hero-action lang="en">Explore Architecture</a>
+          <a class="plain-link" href="#case-studies" data-hero-action lang="en">View Case Study</a>
+          <a class="plain-link" href="#documentation" data-hero-action lang="en">Technical Documentation</a>
+        </div>
+        <ul class="evidence-links" aria-label="Темы инженерных кейсов">
+          <li>
+            <a href="#cognee"><span>Память</span><strong>Четыре уровня контекста</strong></a>
+            <p>Архивный цикл записи и извлечения в Cognee.</p>
+          </li>
+          <li>
+            <a href="#multiuser"><span>Границы</span><strong>Раздельные сессии</strong></a>
+            <p>Исторический стенд проверил два маршрута.</p>
+          </li>
+          <li>
+            <a href="#reliability"><span>Надёжность</span><strong>Проверяемая доставка</strong></a>
+            <p>Локальная регрессия финализации ответа.</p>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <section id="system-overview" class="band surface" aria-labelledby="overview-heading">
+      <div class="wrap overview-layout">
+        <div class="section-heading">
+          <h2 id="overview-heading">Как связаны слои системы</h2>
+          <dl class="route-notes">
+            <div><dt>Запрос</dt><dd>Интерфейс передаёт запрос агенту, который выбирает предметный инструмент.</dd></div>
+            <div><dt>Контекст</dt><dd>Cognee предназначен для смыслового поиска по фактам и связям.</dd></div>
+            <div><dt>Данные</dt><dd>Инструменты работают с прикладными записями и файлами через Supabase.</dd></div>
+          </dl>
+          <a class="section-link" href="#diagrams">Все схемы</a>
+        </div>
+        <figure class="overview">
+          <p class="figure-label">Компоненты Jarvis AI</p>
+          <img src="assets/diagrams/components.svg" width="520" height="420" alt="Интерфейсы передают запрос агенту. Агент обращается к инструментам и смысловой памяти Cognee. Инструменты работают с записями и файлами в Supabase.">
+          <figcaption>
+            <p>Сплошные линии показывают маршрут запроса и операций, пунктир ведёт к слою смысловой памяти.</p>
+            <a href="assets/diagrams/components.svg" data-overview-diagram>Открыть схему компонентов в полном размере</a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="architecture" class="band surface" aria-labelledby="architecture-heading">
+      <div class="wrap split">
+        <div class="section-heading">
+          <h2 id="architecture-heading" lang="en">Core Architecture</h2>
+          <p>Шесть областей, которые определяют, где хранится контекст, кто может действовать и что считается результатом.</p>
+        </div>
+        <div class="architecture-list">
+          <article data-core>
+            <div class="article-head">
+              <h3 lang="en">Multiuser Architecture</h3>
+              <span class="status verified" lang="en">Verified</span>
+            </div>
+            <p>Раздельные сессии уменьшают риск смешения контекста. Допуск, инструменты и область данных проверяются отдельно. Статус относится к историческому стенду.</p>
+          </article>
+          <article data-core>
+            <div class="article-head">
+              <h3 lang="en">Long-Term Memory</h3>
+              <span class="status verified" lang="en">Verified</span>
+            </div>
+            <p>Правила, профиль и краткое продолжение сохраняют контекст работы. Слой Cognee предназначен для поиска фактов по смыслу. Статус относится к одному архивному циклу записи и извлечения синтетического факта. Текущая область извлечения требует проверки.</p>
+          </article>
+          <article data-core>
+            <div class="article-head">
+              <h3 lang="en">Agent Execution</h3>
+              <span class="status implemented" lang="en">Implemented</span>
+            </div>
+            <p>Агент связывает запрос и контекст с предметным инструментом. Свидетельство эффекта позволяет отделить выполненное изменение от текстового ответа.</p>
+          </article>
+          <article data-core>
+            <div class="article-head">
+              <h3 lang="en">Coding Module</h3>
+              <span class="status implemented" lang="en">Implemented</span>
+            </div>
+            <p>Модуль разграничивает анализ кода и действия, меняющие проект. Описаны инструменты, согласование и журнал сессий. Полный цикл ещё требует проверки.</p>
+          </article>
+          <article data-core>
+            <div class="article-head">
+              <h3 lang="en">Supabase Data Layer</h3>
+              <span class="status implemented" lang="en">Implemented</span>
+            </div>
+            <p>Основная платформа данных объединяет структурированные записи и файлы. Охват текущих политик доступа остаётся предметом отдельной проверки.</p>
+          </article>
+          <article data-core>
+            <div class="article-head">
+              <h3 lang="en">Reliability &amp; Recovery</h3>
+              <span class="status verified" lang="en">Verified</span>
+            </div>
+            <p>Исторический патч добавил проверку готовности текста перед резервной отправкой. Локальная регрессия подтвердила исправление конкретного дефекта финализации.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="case-studies" class="band" aria-labelledby="case-heading">
+      <div class="wrap">
+        <div class="section-heading wide">
+          <p class="eyebrow" lang="en">Engineering Case Studies</p>
+          <h2 id="case-heading">Три решения с проверяемыми результатами</h2>
+          <p>Для каждого кейса указаны условия проверки и предел выводов.</p>
+        </div>
+        <div class="cases">
+          <article id="cognee" class="case">
+            <h3 lang="en">Cognee</h3>
+            <p class="case-problem">Как найти важный факт после смены сессии?</p>
+            <p>Правила, профиль и краткое продолжение отделены от смысловой памяти. Представления фактов и связей служат основой смыслового поиска. Для извлечения требуется отдельная проверка доступа.</p>
+            <p><strong>Компромисс.</strong> Отдельный слой предназначен для поиска контекста между сессиями. Его область извлечения требует собственной проверки.</p>
+            <dl>
+              <dt class="case-proof">Архивная проверка · <time datetime="2026-05-19">19 мая 2026</time></dt>
+              <dd>Архивный smoke-тест зафиксировал запись синтетического факта и его извлечение по смыслу в одном цикле.</dd>
+              <dt>Предел проверки</dt>
+              <dd>Текущая ACL и полнота изоляции извлечения между пользователями не подтверждены.</dd>
+            </dl>
+          </article>
+          <article id="multiuser" class="case">
+            <h3 lang="en">Multiuser</h3>
+            <p class="case-problem">Как развести контексты и полномочия?</p>
+            <p>Маршрутизация после допуска выбирает пользовательскую сессию. Полномочия инструментов и область доступа к данным требуют проверок отдельно от маршрута.</p>
+            <p><strong>Компромисс.</strong> Раздельные сессии уменьшают риск смешения контекста. Для этого нужно проверять согласованность допуска, выбора сессии и области данных.</p>
+            <dl>
+              <dt class="case-proof">Исторический стенд · <time datetime="2026-07-04">4 июля 2026</time></dt>
+              <dd>На историческом стенде проверили два маршрута, отказ неподходящему входу и ограничения выбранных инструментов.</dd>
+              <dt>Предел проверки</dt>
+              <dd>Текущая конфигурация и полнота изоляции остаются неподтверждёнными.</dd>
+            </dl>
+          </article>
+          <article id="reliability" class="case">
+            <h3 lang="en">Reliability</h3>
+            <p class="case-problem">Как доставить финальный ответ целиком?</p>
+            <p>Резервная отправка могла выбрать промежуточный текст. Проверку готовности результата перенесли до отправки.</p>
+            <p><strong>Компромисс.</strong> Перед выдачей добавилось ограниченное ожидание готового результата.</p>
+            <dl>
+              <dt class="case-proof">Локальная регрессия · <time datetime="2026-06-16">16 июня 2026</time></dt>
+              <dd>В отдельной локальной среде прошли 52 теста обработчика, включая пять новых регрессий. Проверка типов прошла.</dd>
+              <dt>Предел проверки</dt>
+              <dd>Прогон не охватывал живой канал и развёртывание патча.</dd>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="maturity" class="band subtle" aria-labelledby="maturity-heading">
+      <div class="wrap split">
+        <div class="section-heading">
+          <h2 id="maturity-heading" lang="en">Implementation Maturity</h2>
+          <p>Статус относится к указанной строке и её доказательству. Историческое испытание ограничено своей средой и версией.</p>
+          <p id="maturity-legend"><strong lang="en">Verified</strong> — есть проверка конкретного сценария.
+            <strong lang="en">Implemented</strong> — механизм есть в реализации.
+            <strong lang="en">In Progress</strong> — работа продолжается.
+            <strong lang="en">Designed</strong> — описано архитектурное решение.
+            <strong lang="en">Not Verified</strong> — свидетельств для указанного свойства или среды недостаточно.</p>
+        </div>
+        <dl class="maturity">
+          <div><dt><span class="status verified" data-status="Verified" lang="en">Verified</span> Исторические сценарии</dt><dd>Тест Cognee, стенд Multiuser и локальная регрессия доставки подтвердили отдельные свойства.</dd></div>
+          <div><dt><span class="status implemented" data-status="Implemented" lang="en">Implemented</span> Данные, исполнение, Coding</dt><dd>Свидетельства реализации охватывают слой Supabase, применение предметных инструментов и части Coding.</dd></div>
+          <div><dt><span class="status progress" data-status="In Progress" lang="en">In Progress</span> Миграция на Codex</dt><dd>Кандидат проходит инженерные проверки. Подтверждённой выкладки для этой витрины нет.</dd></div>
+          <div><dt><span class="status designed" data-status="Designed" lang="en">Designed</span> Делегирование в Agent OS</dt><dd>Существуют архитектурные артефакты. Активация и сквозная проверка делегирования впереди.</dd></div>
+          <div><dt><span class="status unverified" data-status="Not Verified" lang="en">Not Verified</span> Текущий production и полная изоляция</dt><dd>Действующая конфигурация, границы retrieval и текущий охват политик доступа не подтверждены.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="diagrams" class="band surface" aria-labelledby="diagrams-heading">
+      <div class="wrap">
+        <div class="section-heading wide">
+          <h2 id="diagrams-heading" lang="en">Architecture Diagrams</h2>
+          <p>Схемы открываются отдельно в SVG. Для возврата используйте кнопку «Назад» браузера.</p>
+        </div>
+        <div class="gallery">
+          <figure>
+            <img src="assets/diagrams/system-context.svg" width="520" height="350" loading="lazy" alt="Запрос идёт от пользователя через интерфейс к Jarvis AI. Результат возвращается через интерфейс пользователю.">
+            <figcaption><h3>Контекст системы</h3><p>Пользователь отправляет запрос через интерфейс. Jarvis AI подбирает контекст и выполняет действие. Интерфейс возвращает результат пользователю в виде данных или подтверждённого эффекта операции.</p><a href="assets/diagrams/system-context.svg" data-diagram>Увеличить схему контекста</a></figcaption>
+          </figure>
+          <figure>
+            <img src="assets/diagrams/components.svg" width="520" height="420" loading="lazy" alt="Агентный слой использует предметные инструменты и смысловую память. Инструменты обращаются к основной платформе данных Supabase.">
+            <figcaption><h3>Компоненты</h3><p>Агент получает запрос из интерфейса и выбирает инструмент. Инструменты работают с записями и файлами в Supabase. Отдельный путь к Cognee предназначен для смыслового поиска.</p><a href="assets/diagrams/components.svg" data-diagram>Увеличить схему компонентов</a></figcaption>
+          </figure>
+          <figure>
+            <img src="assets/diagrams/agent-lifecycle.svg" width="520" height="350" loading="lazy" alt="Пять стадий: запрос, подготовка контекста, действие инструмента, проверка эффекта и доставка готового ответа.">
+            <figcaption><h3>Цикл запроса</h3><p>Агент определяет намерение запроса, подбирает контекст сессии и вызывает инструмент. Эффект операции проверяется отдельно от готовности и доставки ответа.</p><a href="assets/diagrams/agent-lifecycle.svg" data-diagram>Увеличить схему цикла запроса</a></figcaption>
+          </figure>
+          <figure>
+            <img src="assets/diagrams/long-term-memory.svg" width="520" height="350" loading="lazy" alt="Четыре уровня памяти: правила, профиль, продолжение между сессиями и смысловые связи Cognee.">
+            <figcaption><h3>Долговременная память</h3><p>Модель выделяет четыре уровня памяти. Это правила, профиль, краткое продолжение работы и Cognee для смыслового поиска по фактам и связям.</p><a href="assets/diagrams/long-term-memory.svg" data-diagram>Увеличить схему памяти</a></figcaption>
+          </figure>
+          <figure>
+            <img src="assets/diagrams/user-isolation.svg" width="520" height="350" loading="lazy" alt="Три границы: пользовательская сессия, доступ к инструментам и область данных и памяти.">
+            <figcaption><h3>Границы пользователей</h3><p>Отдельно проверяются контекст сессии, разрешения инструментов и доступ к данным и памяти. Полнота изоляции пока не подтверждена.</p><a href="assets/diagrams/user-isolation.svg" data-diagram>Увеличить схему границ</a></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="documentation" class="band subtle" aria-labelledby="documentation-heading">
+      <div class="wrap split">
+        <div class="section-heading">
+          <h2 id="documentation-heading" lang="en">Technical Documentation</h2>
+          <p>Спецификация, решения и материалы для чтения вне сайта.</p>
+        </div>
+        <ul class="document-list">
+          <li><a href="docs/technical.html#readme" data-docs-overview>Обзор материалов README</a><span>Навигация по документации в браузере.</span></li>
+          <li><a href="README.md" download>Скачать README (Markdown)</a><span>Обзор проекта и навигация по репозиторию.</span></li>
+          <li><a href="docs/technical.html#technical-overview">Сокращённая спецификация</a><span>Сценарии и правила проверки результата.</span></li>
+          <li><a href="docs/technical.html#engineering-decisions">Архитектурные решения</a><span>Контекст, компромиссы и границы выводов.</span></li>
+          <li><a href="#case-studies">Инженерные кейсы</a><span>Cognee, Multiuser и доставка.</span></li>
+          <li><a href="#diagrams">Комплект архитектурных схем</a><span>Пять SVG для просмотра и сохранения.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="roadmap" class="band" aria-labelledby="roadmap-heading">
+      <div class="wrap split">
+        <div class="section-heading">
+          <h2 id="roadmap-heading" lang="en">Engineering Roadmap</h2>
+          <p>Приоритеты следующего цикла проверки и развития.</p>
+        </div>
+        <dl class="roadmap">
+          <div><dt lang="en">Agent OS</dt><dd>Подтвердить делегирование в работающем продукте.</dd></div>
+          <div><dt lang="en">Coding</dt><dd>Проверить полный цикл согласованного изменения, включая откат.</dd></div>
+          <div><dt>Автономное выполнение</dt><dd>Проверить продолжение длительной задачи и остановку по границе полномочий.</dd></div>
+          <div><dt>Миграция на Codex</dt><dd>Завершить приёмку кандидата до решения о выкладке.</dd></div>
+          <div><dt>Изоляция и надёжность</dt><dd>Расширить испытания retrieval, привилегий, доставки и восстановления.</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <div><strong>Jarvis AI</strong><p>Архитектура модульной AI-системы.</p></div>
+      <nav aria-label="Ссылки внизу страницы">
+        <a href="#hero">К началу</a>
+        <a href="docs/technical.html">Документация</a>
+        <a href="https://github.com/humanVA/jarvis-ai-architecture" data-published-link hidden lang="en">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

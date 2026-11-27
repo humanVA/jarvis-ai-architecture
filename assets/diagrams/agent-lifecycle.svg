@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 350" width="520" height="350" role="img" aria-labelledby="title desc" xml:lang="ru">
+  <title id="title">Жизненный цикл запроса</title>
+  <desc id="desc">Запрос переходит к подготовке контекста. Инструмент выполняет действие. Проверка наблюдаемого эффекта предшествует доставке готового ответа.</desc>
+  <rect width="520" height="350" fill="#eef2fa"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L9 5 L0 10 Z" fill="#2459d9"/>
+    </marker>
+  </defs>
+  <g fill="none" stroke="#2459d9" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M246 63 H276"/>
+    <path d="M384 107 V129"/>
+    <path d="M276 171 H246"/>
+    <path d="M137 215 V237"/>
+  </g>
+  <g fill="#ffffff" stroke="#9aacc3" stroke-width="1.5">
+    <rect x="32" y="22" width="210" height="82" rx="7"/>
+    <rect x="280" y="22" width="208" height="82" rx="7"/>
+    <rect x="280" y="130" width="208" height="82" rx="7"/>
+    <rect x="32" y="130" width="210" height="82" rx="7" fill="#e3eaff" stroke="#2459d9"/>
+    <rect x="32" y="238" width="210" height="82" rx="7"/>
+  </g>
+  <g font-family="system-ui, sans-serif">
+    <g font-size="21" font-weight="650" fill="#172332">
+      <text x="48" y="56">1. Запрос</text>
+      <text x="296" y="56">2. Контекст</text>
+      <text x="296" y="164">3. Действие</text>
+      <text x="48" y="164">4. Проверка</text>
+      <text x="48" y="272">5. Доставка</text>
+    </g>
+    <g font-size="16" fill="#52606d">
+      <text x="48" y="83">Намерение запроса</text>
+      <text x="296" y="83">Сессия и память</text>
+      <text x="296" y="191">Вызов инструмента</text>
+      <text x="48" y="191">Наблюдаемый эффект</text>
+      <text x="48" y="299">Готовый ответ</text>
+      <text x="280" y="271">Эффект операции</text>
+      <text x="280" y="293">и доставка проверяются</text>
+      <text x="280" y="315">по отдельности.</text>
+    </g>
+  </g>
+</svg>
